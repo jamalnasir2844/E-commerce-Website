@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - ShopHub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/globals.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        body.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+        .auth-container {
+            background: var(--white);
+            padding: 45px 40px;
+            border-radius: 20px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        .auth-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .auth-logo span { color: var(--primary-color); }
+        .auth-container h2 {
+            color: var(--text-primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .auth-container .subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .input-wrap {
+            position: relative;
+        }
+        .input-wrap i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px 13px 42px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            outline: none;
+            transition: var(--transition);
+            background: var(--bg-color);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(46,161,255,0.1);
+        }
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 25px 0;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+        .google-btn {
+            width: 100%;
+            padding: 13px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--white);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: var(--transition);
+            font-family: var(--font-family);
+        }
+        .google-btn:hover {
+            background: var(--bg-color);
+            border-color: var(--primary-color);
+            transform: translateY(-1px);
+        }
+        .google-btn img { width: 20px; height: 20px; }
+        .auth-links {
+            margin-top: 25px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .auth-links a {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .auth-links a:hover { text-decoration: underline; }
+        @media (max-width: 480px) {
+            .auth-container { padding: 30px 25px; }
+            .auth-container h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="popup-container"></div>
+    <div class="auth-container">
+        <a href="../index.html" class="auth-logo">Shop<span>Hub</span>.</a>
+        <h2>Create Account</h2>
+        <p class="subtitle">Join ShopHub and start shopping today</p>
+        
+        <!-- Google Sign Up -->
+        <button class="google-btn" id="google-signup-btn">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            Continue with Google
+        </button>
+
+        <div class="divider">or sign up with email</div>
+        
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <div class="input-wrap">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="name" placeholder="Enter your name" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <div class="input-wrap">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="Create a password" minlength="6" required>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 13px; font-size: 1rem; margin-top: 8px;" id="signup-btn">Sign Up</button>
+        </form>
+        
+        <div class="auth-links">
+            Already have an account? <a href="signin.html">Sign In</a>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="../js/popup.js"></script>
+    <script type="module" src="../js/auth.js"></script>
+    <script src="../js/animations.js"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-app.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.4.0/firebase-auth.js";
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyD3H-wpPy8DLwLT1okbyOIj5WV46DYHyDc",
+          authDomain: "shophub-876fb.firebaseapp.com",
+          projectId: "shophub-876fb",
+          storageBucket: "shophub-876fb.firebasestorage.app",
+          messagingSenderId: "124038236968",
+          appId: "1:124038236968:web:471ea2c9e02213d5ed5e1d",
+          measurementId: "G-J4WNYX63VZ"
+        };
+
+        let app;
+        try { app = initializeApp(firebaseConfig, 'google-auth-signup'); } catch(e) { app = initializeApp(firebaseConfig); }
+        const auth = getAuth(app);
+
+        function waitForAuth() {
+            return new Promise((resolve) => {
+                const check = () => {
+                    if (window.shophubAuth) resolve();
+                    else setTimeout(check, 100);
+                };
+                check();
+            });
+        }
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await waitForAuth();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const btn = document.getElementById('signup-btn');
+            btn.textContent = 'Creating Account...';
+            btn.disabled = true;
+            
+            try {
+                await window.shophubAuth.signUp(email, password);
+                if (window.showPopup) window.showPopup('Account Created!', 'Your account has been created successfully.', 'success');
+                setTimeout(() => { window.location.href = '../index.html'; }, 1200);
+            } catch (error) {
+                if (window.showPopup) window.showPopup('Sign Up Failed', error.message, 'error');
+                btn.textContent = 'Sign Up';
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById('google-signup-btn').addEventListener('click', async () => {
+            const provider = new GoogleAuthProvider();
+            
+            try {
+                const result = await signInWithPopup(auth, provider);
+                if (window.showPopup) window.showPopup('Welcome!', `Signed in as ${result.user.displayName || result.user.email}`, 'success');
+                setTimeout(() => { window.location.href = '../index.html'; }, 1200);
+            } catch (error) {
+                if (error.code !== 'auth/popup-closed-by-user') {
+                    if (window.showPopup) window.showPopup('Google Sign-Up Error', error.message, 'error');
+                }
+            }
+        });
+    </script>
+</body>
+</html>
